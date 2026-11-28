@@ -1,0 +1,593 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cc}{\mathbf{c}}
+\setlength{\emergencystretch}{2.5em}
+
+\raggedbottom
+
+\begin{document}
+
+\title[Triangulating the cube with small Hamming diameter]{Triangulating the cube with small Hamming diameter}
+\author{Yitzchak Shmalo}
+\date{28 November 2026}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@gmail.com}
+\subjclass[2020]{52B05, 52C22, 05B20, 55U10}
+\keywords{triangulations of the cube, Hamming distance, regular triangulations, Hadamard matrices, Vietoris--Rips
+complexes}
+
+\begin{abstract}
+Let $T(n)$ be the least, over triangulations of the $n$-cube with vertex set the $2^n$ corners, of the largest Hamming
+distance between two vertices of a common simplex. P\'alv\"olgyi asked for $T(n)$, and the simplex containing the
+centre gives $T(n)\ge\lceil(n+1)/2\rceil$. We construct regular triangulations of the $7$-, $11$- and $15$-cubes of
+diameters $4$, $6$ and $8$, and prove that the centre bound gains one in dimensions $4k+1$ for every set of corners whose
+convex hull contains the centre, not only for balanced sets. With products this determines $T(n)$ for $n\le18$ and ten
+larger $n$, and $T(n)/n$ tends to a limit at most $8/15$. In these dimensions the canonical map from the Vietoris--Rips
+complex of the binary cube to the solid cube is surjective exactly when its image contains the centre. This answers two
+questions of Adams and Virk there; a third, on balanced sets, has a positive answer for $n\le90$. The first dimension
+of non-surjectivity is determined for scales up to nine.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $Q_n=\{0,1\}^n$ be the set of corners of the cube $I^n=[0,1]^n$ and let $d(x,y)$ denote Hamming distance. For a
+triangulation $\mathcal T$ of $I^n$ with vertex set $Q_n$, write $d(\mathcal T)$ for the largest Hamming distance between
+two vertices of a common simplex of $\mathcal T$. P\'alv\"olgyi~\cite{MO} asked how small $d(\mathcal T)$ can be as a
+function of $n$. Write
+\[
+T(n)=\min_{\mathcal T} d(\mathcal T).
+\]
+Some simplex of $\mathcal T$ contains the centre $\cc=(\tfrac12,\dots,\tfrac12)$. Bogdanov~\cite{MO} observed that
+this gives $T(n)\ge\lceil (n+1)/2\rceil$, and that a Hadamard matrix of order $n+1$ gives a simplex through the centre
+in which all distances equal $(n+1)/2$. The question is whether such a simplex extends to a triangulation of the whole
+cube with no long edges. The standard triangulation of $I^n$ into the $n!$ simplices
+$\{x:x_{\pi(1)}\ge\dots\ge x_{\pi(n)}\}$ contains the diagonal from $(0,\dots,0)$ to $(1,\dots,1)$, so it gives
+only $T(n)\le n$.
+
+The centre leads to a second quantity. Let $W(n)$ be the least diameter of a set $S\subseteq Q_n$ whose convex hull
+contains $\cc$. The unweighted version, in which $\cc$ is required to be the centre of mass of $S$ (such an $S$ is called balanced), was studied on
+Mathematics Stack Exchange~\cite{MSE}; there the bound $\lceil(n+1)/2\rceil$, the improvement by one for $n=4k+1$
+(stated by the user san), the value $7\mapsto 4$ (found by A.~Roberts), constructions from cyclic difference sets, and
+subadditivity all appear.
+
+A third quantity comes from Adams and Virk~\cite{AV}. Let $\operatorname{VR}(Q_n;r)$ be the Vietoris--Rips complex of
+$Q_n$ at scale $r$, whose simplices are the sets of Hamming diameter at most $r$, and let
+$f_n\colon\operatorname{VR}(Q_n;r)\to I^n$ be the map that is affine on each simplex and the identity on vertices. Let
+$V(n)$ be the least $r$ for which $f_n$ is surjective, that is, for which the convex hulls of the corner sets of diameter
+at most $r$ cover $I^n$. Adams and Virk define $n(r)$ as the least $n$ for which $f_n$ is not surjective at scale $r$,
+and show $n(r)\le 2r+1$ for $r\ge2$~\cite[Lemma~7.5]{AV} and $n(2)=4$~\cite[Example~7.2]{AV}. They ask for the values of
+$n(r)$~\cite[Question~8.1]{AV}, whether non-surjectivity always means that the centre is missed~\cite[Question~8.2]{AV},
+and whether surjectivity at scale $r$ implies the existence of a triangulation of $[0,1]^n$ by simplices of diameter at most $r$~\cite[Question~8.3]{AV}.
+Their Question~8.4, based on the Stack Exchange post~\cite{MSE}, asks whether the centre lying in the image of $f_n$ at
+scale $r$ forces a set of diameter at most $r$ whose centre of mass is $\cc$; Remark~\ref{rem:q84} answers it positively
+for $n\le90$.
+Since a triangulation covers the cube, and since covering the cube covers its centre,
+\begin{equation}\label{eq:chain}
+W(n)\le V(n)\le T(n).
+\end{equation}
+All three functions are nondecreasing in $n$: deleting a coordinate keeps the centre in the convex hull and does not increase distances,
+a convex combination with last coordinate $0$ uses only corners in the face $x_n=0$, and a triangulation restricts to
+one of each facet.
+
+Put
+\[
+L(n)=\Big\lfloor\frac n2\Big\rfloor+1+\begin{cases}1,& n\equiv1\pmod 4,\ n\ge5,\\ 0,&\text{otherwise.}\end{cases}
+\]
+
+\begin{theorem}\label{thm:lower}
+$W(n)\ge L(n)$ for every $n\ge1$.
+\end{theorem}
+
+\begin{theorem}\label{thm:blocks}
+There are regular triangulations of $I^3$, $I^7$, $I^{11}$ and $I^{15}$ with vertex set the corners and diameters $2$,
+$4$, $6$ and $8$. Consequently $T(n)=L(n)$ for $n\in\{3,7,11,15\}$.
+\end{theorem}
+
+\begin{theorem}\label{thm:product}
+$T(a+b)\le T(a)+T(b)$ for all $a,b\ge1$.
+\end{theorem}
+
+\begin{corollary}\label{cor:exact}
+For
+\[
+n\in\{1,\dots,18\}\cup\{21,22,25,26,29,30,33,37,41,45\}
+\]
+one has $W(n)=V(n)=T(n)=L(n)$. In these dimensions, at every scale $r$, the following are equivalent: the map $f_n$ is
+surjective; its image contains the centre; $I^n$ has a triangulation with vertex set $Q_n$ and diameter at most $r$. In
+particular Questions 8.2 and 8.3 of~\cite{AV} have positive answers in these dimensions.
+\end{corollary}
+
+\begin{corollary}\label{cor:nr}
+$n(r)\le 2r$ for every $r\ge1$, and $n(r)\le 2r-1$ for every odd $r\ge3$. Moreover
+\[
+(n(1),\dots,n(9))=(2,4,5,8,9,12,13,16,17),\qquad n(10)\in\{19,20\}.
+\]
+\end{corollary}
+
+\begin{corollary}\label{cor:limit}
+The limit $\lim_{n\to\infty}T(n)/n$ exists and lies in $[\tfrac12,\tfrac8{15}]$.
+\end{corollary}
+
+The first dimension in which $T$ is not determined here is $19$, where $10\le T(19)\le 11$. By
+Corollary~\ref{cor:exact}, Bogdanov's simplex does extend in dimensions $3$, $7$, $11$ and $15$, and in every listed
+dimension $T(n)=\lfloor n/2\rfloor+1$, except for $n\equiv1\pmod4$ with $n\ge5$, where it is one more.
+
+The rest of the paper is organised as follows.
+
+\smallskip
+\begin{center}
+\small
+\begin{tabular}{lll}
+Section & proves & uses\\\hline
+\ref{sec:lower} & Theorem~\ref{thm:lower} & the Motzkin--Straus theorem\\
+\ref{sec:lift} & Lemma~\ref{lem:lift}, the lifting criterion & regular subdivisions\\
+\ref{sec:blocks} & Theorem~\ref{thm:blocks} & Lemma~\ref{lem:lift}, exact certificates\\
+\ref{sec:product} & Theorem~\ref{thm:product} and the corollaries & staircase triangulations, Theorems~\ref{thm:lower}
+and~\ref{thm:blocks}
+\end{tabular}
+\end{center}
+\smallskip
+
+\noindent Appendix~\ref{app:notation} lists the notation.
+
+\section{The weighted centre bound}\label{sec:lower}
+
+We work in sign coordinates: to $x\in Q_n$ associate $\hat x\in\{\pm1\}^n$ with $\hat x_i=1-2x_i$. Then
+\[
+\langle\hat x,\hat y\rangle=n-2d(x,y),
+\]
+and $\cc\in\operatorname{conv}S$ means that $\sum_{s\in S}p_s\hat s=0$ for some probability vector $p$ on $S$. Replacing $S$
+by the support of $p$ we may assume $p_s>0$ for all $s$. Let $G$ be the Gram matrix $G_{st}=\langle\hat s,\hat t\rangle$,
+so that $G$ is positive semidefinite and $p^{\mathsf T}Gp=\|\sum_s p_s\hat s\|^2=0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}]
+Let $S$ be a set of diameter $\delta$ with $\cc\in\operatorname{conv}S$ and $p$ as above. If $|S|=1$ then $\hat s=0$, which is
+impossible; so $\sum_sp_s^2<1$.
+
+\emph{The bound $\delta\ge\lfloor n/2\rfloor+1$.} If $\delta\le n/2$ then every entry of $G$ is nonnegative, and
+$0=p^{\mathsf T}Gp\ge n\sum_sp_s^2>0$, a contradiction. Hence $\delta>n/2$.
+
+\emph{The extra unit.} Let $n=4k+1$ with $k\ge1$ and suppose $\delta\le 2k+1$. Then every off-diagonal entry of $G$ is an odd
+integer at least $n-2(2k+1)=-1$. Let $\Gamma$ be the graph on $S$ in which $s\ne t$ are adjacent when $G_{st}=-1$, and let
+$e(p)=\sum_{s\ne t,\ st\in\Gamma}p_sp_t$, the sum taken over ordered pairs.
+
+First, $\Gamma$ has no triangle. For any three corners, $d(x,y)+d(y,z)+d(x,z)$ is even, so
+\[
+\langle\hat x,\hat y\rangle+\langle\hat y,\hat z\rangle+\langle\hat x,\hat z\rangle=3n-2\big(d(x,y)+d(y,z)+d(x,z)\big)
+\equiv 3n\equiv 3\pmod 4,
+\]
+whereas three entries equal to $-1$ sum to $-3\equiv1\pmod 4$. By the theorem of Motzkin and
+Straus~\cite{MS}, for a graph with clique number $\omega$ and a probability vector $p$ one has $e(p)\le 1-1/\omega$;
+here $\omega\le2$, so $e(p)\le\frac12$.
+
+Second, the off-diagonal entries of $G$ not in $\Gamma$ are at least $1$. Therefore
+\[
+0=p^{\mathsf T}Gp\ \ge\ n\sum_sp_s^2-e(p)+\Big(1-\sum_sp_s^2-e(p)\Big)=1+(n-1)\sum_sp_s^2-2e(p)\ \ge\ (n-1)\sum_sp_s^2>0,
+\]
+a contradiction. Hence $\delta\ge 2k+2=L(n)$.
+\end{proof}
+
+\begin{remark}
+The argument uses only that the centre lies in the convex hull, so it bounds the diameter of the simplex of any
+triangulation that contains the centre. For $n=4k+1$ the unweighted form of the extra unit is stated as Proposition~1 by
+san in~\cite{MSE}.
+\end{remark}
+
+\section{A lifting criterion}\label{sec:lift}
+
+For a height function $h\colon Q_n\to\R$, the lower faces of $\operatorname{conv}\{(x,h(x)):x\in Q_n\}$ project to a
+polyhedral subdivision of $I^n$, the regular subdivision induced by $h$; when every lower facet is a simplex this is a
+regular triangulation; see~\cite[Chapters~2 and~5]{DRS}. A coordinate face of $I^n$ is determined by a set $D$ of free coordinates
+and the values on the other coordinates; we call $x$ and $x\oplus D$, the corner obtained from $x$ by switching the coordinates in $D$, opposite corners
+of the face. Two corners $x,y$ are opposite corners of exactly one face, the one whose free set $x\oplus y$ is the set of coordinates where they differ, and their
+midpoint is its centre.
+
+\begin{lemma}\label{lem:lift}
+Let $h\colon Q_n\to\R$ and $m\ge1$. Suppose that for every coordinate face $F$ with at least $m+1$ free coordinates there
+is a probability measure $\mu_F$ on the corners of $F$ with barycentre the centre of $F$ and
+\[
+\E_{\mu_F}h\ \le\ \min\Big\{\tfrac12\big(h(x)+h(y)\big): x,y \text{ opposite corners of } F\Big\}-1.
+\]
+Then $I^n$ has a regular triangulation with vertex set $Q_n$ in which any two vertices of a common simplex are at Hamming
+distance at most $m$.
+\end{lemma}
+
+\begin{proof}
+For each set $V\subseteq Q_n$ of $n+2$ corners that affinely span $\R^n$ there is a nonzero $\lambda\in\R^V$ with
+$\sum_v\lambda_v=0$ and $\sum_v\lambda_vv=0$, and the lifts of $V$ lie on one affine hyperplane only if
+$\sum_v\lambda_vh'(v)=0$. Choose $h'$ with $|h'-h|<\frac14$ outside these finitely many hyperplanes of $\R^{Q_n}$. Then no
+$n+2$ lifted corners spanning $\R^n$ lie on a common hyperplane, so every lower facet of the lifted polytope is a simplex
+and $h'$ induces a regular triangulation $\mathcal T$. Its vertices are all of $Q_n$, since every corner is a vertex of
+$I^n$.
+
+Let $x,y$ be vertices of a common simplex of $\mathcal T$ with $d(x,y)\ge m+1$, and let $F$ be the face of which they are
+opposite corners. There is an affine function $\ell$ with $\ell\le h'$ on $Q_n$ and equality at $x$ and $y$. Since $\mu_F$
+has barycentre $\frac12(x+y)$,
+\[
+\tfrac12\big(h'(x)+h'(y)\big)=\ell\big(\tfrac12(x+y)\big)=\E_{\mu_F}\ell\le\E_{\mu_F}h'.
+\]
+Each side differs from the corresponding quantity for $h$ by less than $\frac14$, so
+$\frac12(h(x)+h(y))<\E_{\mu_F}h+\frac12$, contradicting the hypothesis.
+\end{proof}
+
+The measure $\mu_F$ will be called a witness for $F$, and the difference between the minimum over opposite pairs and
+$\E_{\mu_F}h$ its gap. In each block below the triangulations are obtained this way, with $m=L(n)$ and gap at least one.
+
+\section{The four blocks}\label{sec:blocks}
+
+This section gives the four height functions and checks the hypothesis of Lemma~\ref{lem:lift} for each: by hand in
+dimensions three and seven, and by exact certificates in dimensions eleven and fifteen.
+
+\subsection{Parity tests in dimensions three and seven}\label{ssec:parity}
+
+Let $c_0,\dots,c_K\in\F_2^n$ and weights $a_0>a_1>\dots>a_K>0$ with $a_j\ge 1+2\sum_{i>j}a_i$. Put
+$\chi_j(x)=(-1)^{c_j\cdot x}$ and $h=\sum_ja_j\chi_j$. For a face $F$ with free set $D$, write $c_j|_D$ for the
+restriction of $c_j$ to $D$.
+
+\begin{lemma}\label{lem:parity}
+Suppose that, for every $D$ with $|D|\ge m+1$, there is an index $k$ with $c_k\cdot\mathbf 1_D$ odd, and for the least
+such $k$ the span of $c_0|_D,\dots,c_k|_D$ contains no vector of weight one. Then the hypothesis of
+Lemma~\ref{lem:lift} holds with this $m$.
+\end{lemma}
+
+\begin{proof}
+Let $F$ be a face with free set $D$, $|D|\ge m+1$, and let $x,y=x\oplus D$ be opposite corners. For each $j$,
+$\chi_j(y)=\chi_j(x)(-1)^{c_j\cdot\mathbf 1_D}$, so $\chi_j(x)=\chi_j(y)$ for $j<k$ and $\chi_k(x)=-\chi_k(y)$, with
+$k$ independent of the pair. Let $A$ be the set of corners $z$ of $F$ with $\chi_j(z)=\chi_j(x)$ for $j<k$ and
+$\chi_k(z)=-1$. One of $x,y$ lies in $A$, and $A$ is a coset of the subspace
+$V=\{w\in\F_2^D: c_j|_D\cdot w=0,\ j\le k\}$, placed on the free coordinates; $V^\perp$ below is its orthogonal complement in $\F_2^D$ for the standard dot product. Let $\mu_F$ be uniform on $A$. For $i\in D$,
+exactly half of $A$ has $z_i=1$ if and only if some $w\in V$ has $w_i=1$, that is, if and only if the unit vector $e_i$
+is not in $V^\perp=\operatorname{span}\{c_j|_D:j\le k\}$. So $\mu_F$ has barycentre the centre of $F$.
+
+Now compare term by term. For $j<k$, $\E_{\mu_F}\chi_j=\chi_j(x)=\frac12(\chi_j(x)+\chi_j(y))$. For $j=k$ the witness
+gives $-1$ and the pair gives $0$. For $j>k$ the pair exceeds the witness by at least $-2$. Hence
+\[
+\tfrac12\big(h(x)+h(y)\big)-\E_{\mu_F}h\ \ge\ a_k-2\sum_{j>k}a_j\ \ge\ 1.
+\]
+Taking $x,y$ to be a cheapest opposite pair of $F$, the measure $\mu_F$ satisfies the hypothesis of
+Lemma~\ref{lem:lift}.
+\end{proof}
+
+\emph{Dimension three.} Take $K=0$, $c_0=\mathbf 1$, $a_0=1$ and $m=2$. The only face with three free coordinates is
+$I^3$, $c_0\cdot\mathbf 1=3$ is odd, and the span $\{0,\mathbf 1\}$ has no vector of weight one. The witness is the
+uniform measure on the four corners of odd weight.
+
+\emph{Dimension seven.} Index the coordinates by the seven nonzero vectors $q\in\F_2^3$. Let $c_0=\mathbf 1$ and, for
+$i=1,2,3$, let $c_i(q)=q_i$. Take weights $(a_0,a_1,a_2,a_3)=(27,9,3,1)$, which satisfy $a_j=1+2\sum_{i>j}a_i$, and
+$m=4$, so that
+\[
+h(x)=27\chi_0(x)+9\chi_1(x)+3\chi_2(x)+\chi_3(x).
+\]
+Let $|D|\ge5$. If $|D|$ is odd then $k=0$, and the span $\{0,\mathbf 1_D\}$ has no vector of weight one. Otherwise
+$|D|=6$, so $D$ is the set of nonzero vectors other than one vector $q_0$. Since the nonzero vectors of $\F_2^3$ sum to
+zero, $\sum_{q\in D}q=q_0\ne0$, so $c_i\cdot\mathbf 1_D=(q_0)_i$ is odd for some $i$. Every combination
+$\sum_j\varepsilon_jc_j$ is the function $q\mapsto\varepsilon_0+(\varepsilon_1,\varepsilon_2,\varepsilon_3)\cdot q$. A
+nonconstant affine function on $\F_2^3$ takes the value $1$ at four points, hence at three or four nonzero points, and the
+constant $1$ at seven; removing $q_0$ leaves weight at least two on $D$. So no restricted combination has weight one, and
+Lemma~\ref{lem:parity} applies.
+
+\subsection{Dimension eleven}\label{ssec:eleven}
+
+Index the coordinates by $\Z/11$ and let $\mathrm{QR}$ be the set of nonzero squares modulo $11$. Let $R\subseteq Q_{11}$
+consist of $0$ and the eleven corners $r_i$, $i\in\Z/11$, with $(r_i)_j=1$ if and only if $j=i$ or $i-j\in\mathrm{QR}$.
+Any two corners of $R$ are at distance $6$, the sign vectors of $R$ with a column of ones appended form a Hadamard
+matrix of order $12$ (Paley's construction~\cite{Paley}), and the uniform measure on $R$ has barycentre $\cc$. For $v\in Q_{11}$ put
+\[
+C(v)=-\frac1{24}\sum_{u\in R}\big(11-2d(u,v)\big)^3 .
+\]
+This is an integer taking the eight values in the table, and $h=H\circ C$ with
+\[
+\begin{array}{c|cccccccc}
+C(v) & -55 & -25 & -9 & -7 & 7 & 9 & 25 & 55\\\hline
+H & 0 & 12 & 12 & 8 & 12 & 12 & 12 & 3
+\end{array}
+\]
+The corners of height $0$ are exactly those of $R$. The maps of coordinates $j\mapsto j+1$ and $j\mapsto 3j$ preserve $R$,
+as does the isometry that applies the coordinate permutation sending $0,1,\dots,10$ to $10,9,7,3,4,5,8,2,6,1,0$ and then
+switches the coordinates in the mask $1477=\sum_{j\in\{0,2,6,7,8,10\}}2^j$. These three isometries therefore preserve $h$
+and act on the faces of $I^{11}$.
+
+\begin{proposition}\label{prop:eleven}
+With $m=6$, the hypothesis of Lemma~\ref{lem:lift} holds for this $h$, with gap at least $1$ on every face.
+\end{proposition}
+
+\begin{proof}
+The $6{,}843$ faces with at least seven free coordinates fall into ten orbits under the group generated by the three
+isometries. Table~\ref{tab:eleven} lists a face in each orbit, a witness given by integer masses on corners, the witness
+mean and the cheapest opposite-pair mean. A face is written $(M,f)$: its corners are the $v$ with $v\wedge M=f$, where $\wedge$ is the bitwise minimum, bit
+$j$ being the coordinate $j\in\Z/11$, masks read in binary. The witnesses on the other faces are the images under the isometries. Checking
+the table means checking, for each of the $6{,}843$ faces, that the witness puts half its mass on each value of every free
+coordinate and that the two means differ by at least $1$. We carried this out in exact rational arithmetic, together with
+the orbit sizes and the facts about $R$ and $h$ stated above; the program is deposited with this paper. Independently,
+the linear program that minimises the mean height over all measures centred at the centre of the face, solved on one face
+in each orbit of the first two isometries, gives the minimal gap $1$ in floating-point arithmetic.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rrlrr}
+$M,f$ & orbit & masses (corner$\,$:$\,$mass, mass $1$ omitted) & witness & pair\\\hline
+$0,0$ & $1$ & all of $R$ & $0$ & $3/2$\\
+$1,0$ & $22$ & $0,366,732,1464,1762,1814$ & $0$ & $6$\\
+$3,0$ & $220$ & $0,732,932,1140,1464,1864$ & $3/2$ & $11/2$\\
+$7,0$ & $660$ & $0{:}2,624,720,736,1464{:}3,1864{:}2$ & $3$ & $4$\\
+$7,1$ & $660$ & $9{:}2,233,881{:}4,1097,1449{:}2,1481,1681{:}3$ & $30/7$ & $6$\\
+$15,0$ & $1320$ & $0{:}3,1008,1520,1776,1808,2016$ & $5$ & $6$\\
+$15,1$ & $1980$ & $33,881{:}2,1217,1409,1681$ & $9/2$ & $11/2$\\
+$15,3$ & $1320$ & $83{:}2,739,915{:}2,1315{:}3,1731,1779$ & $13/2$ & $15/2$\\
+$15,4$ & $330$ & $68,932,1140,1940$ & $11/2$ & $15/2$\\
+$15,11$ & $330$ & $187,811,907,1003,1115{:}3,1963$ & $4$ & $6$
+\end{tabular}
+\caption{Witnesses for the eleven-cube, one face in each orbit.}\label{tab:eleven}
+\end{table}
+
+\subsection{Dimension fifteen}\label{ssec:fifteen}
+
+Index the coordinates by the nonzero vectors $j\in\F_2^4$ and, for $v\in Q_{15}$, put $\phi_0=1$ and
+$\phi_j=(-1)^{v_j}$. The Walsh spectrum of $v$ is
+\[
+s_a(v)=\sum_{j\in\F_2^4}\phi_j\,(-1)^{a\cdot j},\qquad a\in\F_2^4,
+\]
+and $\operatorname{spec}(v)$ denotes the multiset $\{s_a(v)\}$. Fourteen multisets occur, and $h(v)=H(\operatorname{spec}(v))$ with $H$ as in
+Table~\ref{tab:fifteen}. The corners of height $0$ are the sixteen corners $v^{(b)}$, $(v^{(b)})_j=b\cdot j$, the rows
+of the Sylvester--Hadamard matrix of order $16$ with the first column removed; any two are at distance $8$. A linear
+automorphism of $\F_2^4$ permutes coordinates and the spectrum, and switching the coordinates of $v^{(b)}$ translates
+the index $a$ by $b$; so $h$ is invariant under these isometries.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lr}
+$\operatorname{spec}(v)$, a value $s$ repeated $t$ times written $s^{t}$ & $H$\\\hline
+$-14,\ 2^{15}$ & $1344$\\
+$-12,\ 0^{8},\ 4^{7}$ & $5040$\\
+$-10,\ (-2)^{4},\ 2^{8},\ 6^{3}$ & $6468$\\
+$-8,\ (-4)^{2},\ 0^{6},\ 4^{6},\ 8$ & $10895$\\
+$-8,\ 0^{12},\ 8^{3}$ & $3696$\\
+$(-6)^{3},\ 2^{12},\ 10$ & $5376$\\
+$(-6)^{2},\ (-2)^{4},\ 2^{6},\ 6^{4}$ & $17172$\\
+$-6,\ (-2)^{6},\ 2^{6},\ 6^{2},\ 10$ & $8064$\\
+$(-4)^{6},\ 4^{10}$ & $43866$\\
+$(-4)^{4},\ 0^{6},\ 4^{4},\ 8^{2}$ & $13730$\\
+$(-4)^{3},\ 0^{8},\ 4^{4},\ 12$ & $5124$\\
+$(-2)^{10},\ 6^{6}$ & $26748$\\
+$(-2)^{7},\ 2^{8},\ 14$ & $6468$\\
+$0^{15},\ 16$ & $0$
+\end{tabular}
+\caption{The height on the fifteen-cube as a function of the Walsh spectrum.}\label{tab:fifteen}
+\end{table}
+
+\begin{proposition}\label{prop:fifteen}
+With $m=8$, the hypothesis of Lemma~\ref{lem:lift} holds for this $h$, with gap at least $210$ on every face.
+\end{proposition}
+
+\begin{proof}
+Write $j=(j_1,j_2,j_3,j_4)$ and let $e_1,\dots,e_4$ be the unit vectors of $\F_2^4$. The cyclic shift
+$(j_1,j_2,j_3,j_4)\mapsto(j_4,j_1,j_2,j_3)$ of the index, the transvection $j\mapsto j\oplus(j_1e_2)$ and the switch by
+$v^{(e_1)}$ preserve $h$, and the $442{,}347$ faces with at least nine free coordinates fall into $35$ orbits under the group they
+generate. For one face in each orbit an integer witness is deposited with this paper. We checked in exact arithmetic
+that every one of the $32{,}768$ heights agrees with Table~\ref{tab:fifteen}, that the three maps preserve $h$, that each
+witness is centred with gap at least $210$, and that the orbits are disjoint and cover all $442{,}347$ faces.
+Independently, the linear program that minimises the mean height over centred measures on the face, solved on every
+orbit, gives the minimal gap $672$ in floating-point arithmetic. The deposited witnesses have small integer masses
+rather than the optimal ones of this linear program, so their gap is smaller.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:blocks}]
+Combine Lemma~\ref{lem:lift} with Lemma~\ref{lem:parity} and Propositions~\ref{prop:eleven} and~\ref{prop:fifteen}.
+The equality $T(n)=L(n)$ follows from Theorem~\ref{thm:lower} and~\eqref{eq:chain}, since $L(3,7,11,15)=(2,4,6,8)$.
+\end{proof}
+
+In all four blocks the corners of least height form a simplex through the centre with all distances $(n+1)/2$, as in
+Bogdanov's suggestion~\cite{MO}. In dimension seven they are the eight corners with $\chi_0=\chi_1=\chi_2=\chi_3=-1$,
+a coset of the $[7,3]$ simplex code.
+
+\section{Products and the corollaries}\label{sec:product}
+
+\begin{proof}[Proof of Theorem~\ref{thm:product}]
+Let $\mathcal T_1,\mathcal T_2$ be triangulations of $I^a,I^b$ with vertex sets $Q_a,Q_b$ and diameters $T(a),T(b)$.
+For simplices $\sigma\in\mathcal T_1$ and $\tau\in\mathcal T_2$ the products $\sigma\times\tau$ form a polyhedral
+subdivision of $I^{a+b}$. Fix a total order on $Q_a$ and one on $Q_b$, and subdivide each $\sigma\times\tau$ by the
+staircase triangulation for the induced orders; see~\cite[Chapter~6]{DRS}. We recall why it is a triangulation. Let
+$u_0<\dots<u_p$ and $w_0<\dots<w_q$ be the vertices of $\sigma$ and $\tau$. A point $(\alpha,\beta)$ of
+$\sigma\times\tau$ has barycentric coordinates $\alpha_0,\dots,\alpha_p$ and $\beta_0,\dots,\beta_q$; mark the partial sums
+$\alpha_0+\dots+\alpha_i$ and $\beta_0+\dots+\beta_j$ in $[0,1]$. They cut $[0,1]$ into intervals, and on each interval
+some pair $(i,j)$ is active, namely the first $i$ and $j$ whose partial sums reach the right end of the interval. Giving
+the vertex $(u_i,w_j)$ the length of the interval writes $(\alpha,\beta)$ as a convex combination of vertex pairs along a
+chain $(i_0,j_0)\le(i_1,j_1)\le\cdots$ that is monotone in both coordinates. The maximal chains, from $(0,0)$ to $(p,q)$
+with one index increasing at each step, are affinely independent, since consecutive differences are differences of
+consecutive vertices in one factor; the representation above is unique up to intervals of length zero, so the
+simplices of maximal chains cover $\sigma\times\tau$ and meet in common faces. Because the orders are global, the
+staircase triangulation of a face $\sigma'\times\tau'$ is the restriction of that of $\sigma\times\tau$; so the pieces
+agree on common faces and form a triangulation of $I^{a+b}$ with vertex set $Q_a\times Q_b=Q_{a+b}$. Two of its vertices in
+a common simplex have the form $(u,w)$, $(u',w')$ with $u,u'\in\sigma$ and $w,w'\in\tau$ for some $\sigma,\tau$, so their
+distance is $d(u,u')+d(w,w')\le T(a)+T(b)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:exact}]
+Let $U(n)$ be the least sum $\sum_iT(b_i)$ over decompositions $n=\sum_ib_i$ with parts $b_i\in\{1,3,7,11,15\}$, using
+$T(1)=1$ and Theorem~\ref{thm:blocks}. By Theorem~\ref{thm:product}, $T(n)\le U(n)$. Table~\ref{tab:dims} gives, for each
+listed $n$ outside $\{1,3,7,11,15\}$, a decomposition with $\sum_iT(b_i)=L(n)$. With Theorem~\ref{thm:lower}
+and~\eqref{eq:chain} this gives $W=V=T=L$ there. These are the only $n$ with $U(n)=L(n)$. Indeed $T(b)=(b+1)/2$ for every
+part, so $U(n)=(n+p)/2$, where $p$ is the least number of parts in a decomposition of $n$; as the parts are odd,
+$p\equiv n\pmod2$. Hence $U(n)=L(n)$ exactly when $p=1$ for $n=1$ and $n\equiv3\pmod4$, $p=2$ for even $n$, and $p=3$
+for $n\equiv1\pmod4$ with $n\ge5$, and the listed $n$ are exactly those with such a decomposition. For such $n$ and any
+$r$: if the image of $f_n$ contains the centre, then $W(n)\le r$, so $T(n)=W(n)\le r$ and there is a triangulation of
+diameter at most $r$; a triangulation makes $f_n$ surjective; and if $f_n$ is surjective, its image contains the centre.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rlr@{\qquad}rlr}
+$n$ & parts & $L(n)$ & $n$ & parts & $L(n)$\\\hline
+$2$ & $1+1$ & $2$ & $18$ & $15+3$ & $10$\\
+$4$ & $3+1$ & $3$ & $21$ & $15+3+3$ & $12$\\
+$5$ & $3+1+1$ & $4$ & $22$ & $15+7$ & $12$\\
+$6$ & $3+3$ & $4$ & $25$ & $15+7+3$ & $14$\\
+$8$ & $7+1$ & $5$ & $26$ & $15+11$ & $14$\\
+$9$ & $7+1+1$ & $6$ & $29$ & $15+11+3$ & $16$\\
+$10$ & $7+3$ & $6$ & $30$ & $15+15$ & $16$\\
+$12$ & $11+1$ & $7$ & $33$ & $15+15+3$ & $18$\\
+$13$ & $11+1+1$ & $8$ & $37$ & $15+15+7$ & $20$\\
+$14$ & $11+3$ & $8$ & $41$ & $15+15+11$ & $22$\\
+$16$ & $15+1$ & $9$ & $45$ & $15+15+15$ & $24$\\
+$17$ & $15+1+1$ & $10$ & & &\\
+\end{tabular}
+\caption{Decompositions $n=\sum_ib_i$ with $\sum_iT(b_i)=L(n)$.}\label{tab:dims}
+\end{table}
+
+\begin{proof}[Proof of Corollary~\ref{cor:nr}]
+By definition $n(r)=\min\{n:V(n)>r\}$. By Theorem~\ref{thm:lower}, $V(2r)\ge W(2r)\ge L(2r)=r+1$, so
+$n(r)\le 2r$ (this improves $n(r)\le2r+1$~\cite[Lemma~7.5]{AV} and uses only Theorem~\ref{thm:lower}); for odd $r=2j+1\ge3$, $L(4j+1)=2j+2=r+1$, so $n(r)\le 2r-1$. For $r\le9$ let $n_0$ be the bound just
+obtained; every $n<n_0$ lies in the set of Corollary~\ref{cor:exact} and has $V(n)=L(n)\le r$, so $n(r)=n_0$. For $r=10$,
+$V(n)=L(n)\le10$ for $n\le18$ and $V(20)\ge L(20)=11$, so $n(10)\in\{19,20\}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:limit}]
+The sequence $T$ is subadditive by Theorem~\ref{thm:product}, so $T(n)/n$ converges to $\inf_nT(n)/n$ by Fekete's lemma~\cite{Fekete}.
+The infimum is at most $T(15)/15=8/15$, and Theorem~\ref{thm:lower} gives $T(n)/n>\frac12$ for every $n$.
+\end{proof}
+
+\begin{remark}
+A Hadamard matrix of order $4j+4$, or a cyclic difference set as in~\cite{MSE}, gives $W(4j+3)=2j+2$. Whether the
+corresponding simplex always extends to a triangulation of diameter $2j+2$ is open. The first open case is $j=4$: a
+Hadamard matrix of order $20$ exists~\cite{Paley}, so $W(19)=10$, while Theorem~\ref{thm:product} gives only $T(19)\le11$.
+\end{remark}
+
+\begin{remark}\label{rem:q84}
+Call $S\subseteq Q_n$ balanced if the uniform measure on $S$ has barycentre $\cc$, and let $d_n$ be the least diameter
+of a balanced subset of $Q_n$, so that $d_n\ge W(n)$. As in~\cite{MSE}, a product of balanced sets is balanced, so $d_{a+b}\le d_a+d_b$,
+and the sets $\{0,1\}$, $\{00,11\}$ and $\{000,011,101,110\}$ give $d_1=1$, $d_2=2$ and $d_3=2$. The rows of a
+normalised Hadamard matrix of order $4j+4$, with the first column removed and the entries $1,-1$ read as $0,1$, form a
+balanced subset of $Q_{4j+3}$ in which any two points are at distance $2j+2$. When the matrix comes from a cyclic
+difference set with parameters $(4j+3,2j+1,j)$ this is the construction of san in~\cite{MSE}, which gives $d_n=L(n)$
+for every $n\le50$ other than $27$, $28$, $39$ and $40$. With $d_1$, $d_2$ and $d_3$ this gives
+$d_n\le L(n)$ for $4j+3\le n\le4j+6$, and with Theorem~\ref{thm:lower}, $d_n=W(n)=L(n)$ for $n\le2$ and for every
+$n\ge3$ for which a Hadamard matrix of order $4\lfloor(n+1)/4\rfloor$ exists. For such $n$, if the image of $f_n$ at
+scale $r$ contains $\cc$, then $W(n)\le r$ and there is a balanced set of diameter at most $r$; so Question~8.4
+of~\cite{AV} has a positive answer. Sylvester's doubling~\cite{Sylvester} and Paley's constructions~\cite{Paley} give
+Hadamard matrices of every order $4m$ with $m\le22$, so the answer is positive for every $n\le90$.
+\end{remark}
+
+\section*{Acknowledgements and funding}
+This work was done by AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo}
+and working together inside the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents
+record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and
+audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math
+Brain repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), and by the Israel Science Foundation (ISF Grant
+4101/25).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Data availability}
+The programs that check Propositions~\ref{prop:eleven} and~\ref{prop:fifteen} and the computations in
+Section~\ref{sec:product}, together with the certificates they read, are in the repository
+\begin{center}\url{https://github.com/yspennstate/cube-triangulation-hamming-diameter}\end{center}
+\noindent The linear programs were solved with the HiGHS solver in SciPy~1.17 under Python~3.14; the exact checks use
+rational arithmetic.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI proving problems. Codex agents (OpenAI) produced the results and
+the programs that check them, and Claude agents (Anthropic) checked the proofs and the references and wrote the
+manuscript. The author directed the work and is responsible for the content of the paper and
+for decisions concerning its dissemination.
+
+\appendix
+\section{Notation}\label{app:notation}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{lll}
+symbol & meaning & first use\\\hline
+$Q_n$, $I^n$ & corners of the cube, the solid cube $[0,1]^n$ & Section~1\\
+$d(x,y)$ & Hamming distance & Section~1\\
+$\cc$ & the centre $(\frac12,\dots,\frac12)$ & Section~1\\
+$T(n)$ & least diameter of a triangulation with vertex set $Q_n$ & Section~1\\
+$W(n)$ & least diameter of a corner set whose hull contains $\cc$ & Section~1\\
+$V(n)$ & least scale at which $f_n$ is surjective & Section~1\\
+$f_n$, $n(r)$ & the map of~\cite{AV}, its first non-surjective dimension & Section~1\\
+$L(n)$ & the lower bound of Theorem~\ref{thm:lower} & Section~1\\
+$\hat x$ & sign vector, $\hat x_i=1-2x_i$ & Section~\ref{sec:lower}\\
+$p$, $G$, $\Gamma$, $e(p)$ & weights, Gram matrix, the graph of entries $-1$, its weight & Section~\ref{sec:lower}\\
+$h$, $h'$ & height function and its perturbation & Section~\ref{sec:lift}\\
+$D$, $x\oplus D$ & free coordinates of a face, $x$ switched on $D$ & Section~\ref{sec:lift}\\
+$\mu_F$ & witness measure on a face $F$ & Section~\ref{sec:lift}\\
+$c_j$, $\chi_j$, $a_j$ & parity rows, their characters, weights & Section~\ref{ssec:parity}\\
+$R$, $C(v)$ & the twelve corners of the eleven-cube block, the cubic score & Section~\ref{ssec:eleven}\\
+$(M,f)$ & face with fixed mask $M$ and fixed values $f$ & Section~\ref{ssec:eleven}\\
+$s_a(v)$, $\operatorname{spec}(v)$, $v^{(b)}$ & Walsh coefficients, spectrum, height-zero corners & Section~\ref{ssec:fifteen}\\
+$H$ & height as a function of $C(v)$ or of the spectrum & Sections~\ref{ssec:eleven},~\ref{ssec:fifteen}\\
+$U(n)$ & best sum over decompositions into blocks & Section~\ref{sec:product}\\
+$d_n$ & least diameter of a balanced subset of $Q_n$ & Remark~\ref{rem:q84}
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+
+\bibitem{AV} H.~Adams and \v{Z}.~Virk, \emph{Lower bounds on the homology of Vietoris--Rips complexes of hypercube
+graphs}, Bull. Malays. Math. Sci. Soc. \textbf{47} (2024), no.~3, Paper No.~72,
+\url{https://doi.org/10.1007/s40840-024-01663-x}; arXiv:2309.06222.
+
+\bibitem{DRS} J.~A.~De~Loera, J.~Rambau and F.~Santos, \emph{Triangulations: Structures for Algorithms and
+Applications}, Algorithms and Computation in Mathematics 25, Springer, Berlin, 2010,
+\url{https://doi.org/10.1007/978-3-642-12971-1}.
+
+\bibitem{Fekete} M.~Fekete, \emph{\"Uber die Verteilung der Wurzeln bei gewissen algebraischen Gleichungen mit
+ganzzahligen Koeffizienten}, Math. Z. \textbf{17} (1923), 228--249, \url{https://doi.org/10.1007/BF01504345}.
+
+\bibitem{MS} T.~S.~Motzkin and E.~G.~Straus, \emph{Maxima for graphs and a new proof of a theorem of Tur\'an}, Canad. J.
+Math. \textbf{17} (1965), 533--540, \url{https://doi.org/10.4153/CJM-1965-053-6}.
+
+\bibitem{Paley} R.~E.~A.~C.~Paley, \emph{On orthogonal matrices}, J. Math. Phys. \textbf{12} (1933), 311--320,
+\url{https://doi.org/10.1002/sapm1933121311}.
+
+\bibitem{MO} D.~P\'alv\"olgyi, \emph{Triangulating the cube with small Hamming distance}, MathOverflow question 501075
+(2025), with an answer by I.~Bogdanov, \url{https://mathoverflow.net/questions/501075}.
+
+\bibitem{MSE} \emph{Smallest diameter of a balanced subset of the Hamming cube}, Mathematics Stack Exchange question
+2402919 (2017), with answers by san and A.~Roberts, \url{https://math.stackexchange.com/questions/2402919}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837},
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+
+\bibitem{Sylvester} J.~J.~Sylvester, \emph{Thoughts on inverse orthogonal matrices, simultaneous sign-successions, and
+tessellated pavements in two or more colours, with applications to Newton's rule, ornamental tile-work, and the theory
+of numbers}, Philos. Mag. (4) \textbf{34} (1867), 461--475, \url{https://doi.org/10.1080/14786446708639914}.
+
+\end{thebibliography}
+
+\end{document}
