@@ -1,5 +1,7 @@
 # Triangulating the cube with small Hamming diameter
 
+The paper: [main.pdf](paper/main.pdf)
+
 These programs check the computations in the paper "Triangulating the cube with small Hamming diameter".
 They need Python 3 with NumPy and SciPy (the exact checks use only the standard library).
 
