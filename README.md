@@ -1,5 +1,7 @@
 # Triangulating the cube with small Hamming diameter
 
+Zenodo: [doi:10.5281/zenodo.24615665](https://doi.org/10.5281/zenodo.24615665) (all versions).
+
 The paper: [main.pdf](paper/main.pdf)
 
 These programs check the computations in the paper "Triangulating the cube with small Hamming diameter".
